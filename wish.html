@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mayank 🎉</title>
+
+<style>
+:root{
+  --primary:#6c5ce7;
+  --accent:#fd79a8;
+  --dark:#2d3436;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Segoe UI, sans-serif;
+  background:linear-gradient(135deg,#f5f7fa,#c3cfe2);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* sections */
+section{
+  min-height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:40px 20px;
+}
+
+section.active{display:flex}
+
+/* hero */
+.hero{
+  background:radial-gradient(circle,var(--primary),#1e1e2f);
+  color:white;
+}
+
+h1{font-size:3rem;margin-bottom:10px}
+p{font-size:1.2rem;max-width:600px}
+
+/* button */
+button{
+  margin-top:25px;
+  padding:14px 32px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:50px;
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:scale(1.1)}
+
+/* cake */
+.cake{
+  width:240px;
+  height:180px;
+  background:#f19066;
+  border-radius:20px 20px 0 0;
+  position:relative;
+  box-shadow:0 12px 0 #cf6a36;
+  margin-top:80px;
+}
+
+.icing{
+  position:absolute;
+  top:-12px;
+  width:100%;
+  height:50px;
+  background:#f7d794;
+  border-radius:20px;
+}
+
+.candles{
+  position:absolute;
+  top:-65px;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  padding:0 20px;
+}
+
+.candle{
+  width:14px;
+  height:50px;
+  background:#ff7675;
+  cursor:pointer;
+  position:relative;
+}
+
+.flame{
+  position:absolute;
+  top:-25px;
+  width:16px;
+  height:22px;
+  background:radial-gradient(circle,#ffeaa7,#fdcb6e);
+  border-radius:50% 50% 20% 20%;
+  animation:flicker .4s infinite;
+}
+
+.flame.out{opacity:0;transform:scale(0)}
+
+@keyframes flicker{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+/* confetti */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:99;
+}
+
+/* music */
+#music{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:white;
+  padding:10px 18px;
+  border-radius:30px;
+  cursor:pointer;
+  display:none;
+  font-size:1.3rem;
+}
+/* Photo Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  transition: transform 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.08);
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<audio id="song" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div id="music" onclick="toggleMusic()">⏸️</div>
+
+<!-- HERO -->
+<section class="hero active" id="home">
+  <h1>Happy Birthday Mayank 🎂</h1>
+  <p>Today is all about you. Ready for a little surprise?</p>
+  <button onclick="go('cake')">Start Celebration</button>
+</section>
+
+<!-- CAKE -->
+<section id="cake">
+  <h2>Blow the Candles 🎉</h2>
+  <p>Click all candles and make a wish!</p>
+
+  <div class="cake">
+    <div class="icing"></div>
+    <div class="candles">
+      <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+      <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+      <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+      <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+      <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+    </div>
+  </div>
+
+  <button id="nextBtn" style="display:none" onclick="go('message')">See Message</button>
+</section>
+
+<!-- MESSAGE -->
+<section id="message">
+  <h2>Dear Mayank 💙</h2>
+  <p id="msg"></p>
+  <button onclick="go('gift')">Your Gift 🎁</button>
+</section>
+
+<!-- GIFT -->
+<section id="gift">
+  <h2>Memories with Mayank 💖</h2>
+  <p>Some moments that make this friendship special.</p>
+
+  <div class="gallery">
+    <img src="mayank1. jpg.jpg" alt="Mayank memory">
+    <img src="mayank2. jpg.jpg" alt="Mayank memory">
+    <img src="mayank3. jpg.jpeg" alt="Mayank memory">
+    <img src="mayank4. jpg.jpeg" alt="Mayank memory">
+    <img src="mayank5. jpg.jpeg" alt="Mayank memory">
+    <img src="mayank6. jpg.jpeg" alt="Mayank memory">
+  </div>
+
+  <p style="margin-top:20px;font-size:1.2rem;">
+    May these smiles stay forever. Happy Birthday, Mayank 🎉
+  </p>
+
+  <button onclick="location.reload()">Replay 🔁</button>
+</section>
+
+
+<script>
+/* navigation */
+function go(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'))
+  document.getElementById(id).classList.add('active')
+  if(id==='cake'){startParty()}
+  if(id==='message'){typeMessage()}
+}
+
+/* candles */
+let blown=0;
+const total=document.querySelectorAll('.candle').length;
+
+function blow(c){
+  const f=c.querySelector('.flame')
+  if(!f.classList.contains('out')){
+    f.classList.add('out')
+    blown++
+    if(blown===total){
+      alert("✨ Make a wish, Mayank! ✨")
+      document.getElementById('nextBtn').style.display='inline-block'
+    }
+  }
+}
+
+/* typing */
+function typeMessage(){
+  const text="Wishing you a year full of growth, happiness, success and unforgettable moments. Stay awesome always!";
+  const el=document.getElementById('msg')
+  el.innerHTML=""
+  let i=0
+  const t=setInterval(()=>{
+    el.innerHTML+=text[i++]
+    if(i>=text.length)clearInterval(t)
+  },35)
+}
+
+/* music */
+const song=document.getElementById('song')
+const musicBtn=document.getElementById('music')
+
+function startParty(){
+  createConfetti()
+  song.play().catch(()=>{})
+  musicBtn.style.display='block'
+}
+
+function toggleMusic(){
+  if(song.paused){song.play();musicBtn.innerText='⏸️'}
+  else{song.pause();musicBtn.innerText='▶️'}
+}
+
+/* confetti */
+const canvas=document.getElementById('confetti')
+const ctx=canvas.getContext('2d')
+let particles=[]
+
+function resize(){
+  canvas.width=innerWidth
+  canvas.height=innerHeight
+}
+resize()
+window.onresize=resize
+
+function createConfetti(){
+  particles=[]
+  for(let i=0;i<160;i++){
+    particles.push({
+      x:Math.random()*canvas.width,
+      y:Math.random()*canvas.height-canvas.height,
+      s:Math.random()*6+4,
+      c:`hsl(${Math.random()*360},70%,55%)`,
+      v:Math.random()*3+2
+    })
+  }
+  animate()
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height)
+  particles.forEach(p=>{
+    p.y+=p.v
+    if(p.y>canvas.height)p.y=-10
+    ctx.fillStyle=p.c
+    ctx.fillRect(p.x,p.y,p.s,p.s)
+  })
+  requestAnimationFrame(animate)
+}
+</script>
+
+</body>
+</html>
